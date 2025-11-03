@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>Monster Page 2</title>
+  <style>
+    /* 원하는 폰트 불러오기 */
+    @font-face {
+      font-family: 'Xcu';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2506-1@1.0/exqt.woff2') format('woff2');
+      font-weight: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --panel-w: 420px;
+      --panel-color: #ff2aa6;
+    }
+    html, body {
+      margin: 0; height: 100%; width: 100%;
+      background: url("monster-bg2.jpg") no-repeat center center fixed;
+      background-size: cover;   /* 화면 전체 채우기 */
+      display: grid; place-items: center;
+      font-family: 'Xcu', sans-serif;
+    }
+
+    /* 중앙 패널 */
+    .panel {
+      width: var(--panel-w);
+      height: calc(100vh - 120px);
+      background: var(--panel-color);
+      border-radius: 6px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px 14px;
+      position: relative;
+      background: var(--panel-color);
+      z-index: 2;
+    }
+    .panel-header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .back-btn {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      text-decoration: none;
+      background: rgba(255,255,255,0.15);
+      transition: background 0.2s ease;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.3); }
+
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 35px 24px;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.65;
+      position: relative;
+    }
+    .panel-body::-webkit-scrollbar { width: 6px; }
+    .panel-body::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.4); border-radius: 4px;
+    }
+    .panel-body p { margin: 0 0 16px; }
+
+    .scroll-blur {
+      position: sticky;
+      top: 0;
+      height: 30px;
+      margin: -30px -28px 0;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 42, 166, 0.7) 0%,
+        rgba(255, 42, 166, 0.3) 60%,
+        rgba(255, 42, 166, 0) 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .25s ease;
+      z-index: 5;
+    }
+    .scroll-blur.active { opacity: 1; }
+
+    .panel-img {
+      display: flex; justify-content: center; padding: 24px 0;
+    }
+    .panel-img img {
+      max-width: 75%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,.3));
+    }
+
+    /* 배경 몬스터 GIF */
+    .monster {
+      position: absolute;
+      z-index: 1;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 중앙 패널 -->
+  <section class="panel">
+    <div class="panel-header">
+      <a class="back-btn" href="index.html">←</a>
+      <h1>Monster Monster High</h1>
+    </div>
+
+    <div class="panel-body" id="scrollArea">
+      <div class="scroll-blur" id="scrollBlur"></div>
+      
+      <p></p>
+      <p>인터넷에서 종종 어떤 비주얼이나 패션을 보고 “몬스터 하이 같다!!”라는 반응이 달린다. 이는 emo 감성과 몬스터·뱀파이어적 이미지가 뒤섞여 나타나는 독특한 미학을 설명하는 말이다. 사실 emo 패션과 비주얼을 충실히 따르고 있더라도, 일반적인 시선에서는 그것이 인형 브랜드 몬스터 하이(Monster High)의 톤과 맞닿아 보이는 것이다.</p>
+      <p>emo 감성은 자기혐오, 외로움, 분노, 열등감, 허무, 과잉된 감수성을 전면에 드러낸다. 때로는 자해, 우울증, 관계불안 같은 주제를 감각적으로 소비하며, 주류에서 벗어난 정체성을 강하게 표출한다. 이는 단순히 패션을 넘어 하나의 정서적 풍경이 된다.</p>
+      <p>이 감각은 색상과 스타일링으로 구체화된다. 검정과 형광 핑크·연보라·초록·주황의 조합, 보라와 청록, 흑백 체커보드 같은 쨍하고 톡 튀는 배색이 기본이다. 스트라이프 니삭스, 스키니진, 헐렁한 밴드 티셔츠, 블랙 네일, 스모키 메이크업, 피어싱과 스파이크 초커, 스터드 벨트가 필수적이다. 머리카락은 비대칭 커트에 핑크나 보라 브릿지를 더하고, 남녀 모두 눈을 가리는 앞머리와 슬림한 실루엣으로 시각적 정체성을 완성한다.</p>
+      <p>아이콘과 그래픽은 해골·하트·눈물·무너진 이모티콘·낙서체 텍스트 같은 상징들이 반복된다. 체커보드 패턴, 번진 듯 엉성한 선, 노이즈 효과, 픽셀과 플래시 애니메이션, 저화질 JPG 같은 2000년대 웹 그래픽 감각도 자주 활용된다. “rawr”, “xD” 같은 영어 단어들은 emo 인터넷 밈의 언어를 그대로 담고 있다.</p>
+      <p>이런 요소들이 한데 모이면, emo 감성과 몬스터 하이 특유의 괴이한 귀여움이 겹쳐 보인다. 형광색과 해골, 좀비, 뱀파이어 모티프는 몬스터 하이 인형의 색채와 자연스럽게 맞아떨어지고, 동시에 emo의 우울하고 격정적인 정서가 그 위에 덧입혀진다. 그래서 emo 비주얼을 모르는 사람에게는 “몬스터 하이 같다”라는 표현이 가장 직관적이고 이해하기 쉬운 설명이 되는 것이다.</p>
+      <p>여기에 상징적으로 손에 들려 있는 블랙 몬스터 에너지 음료는 이 감각을 완벽하게 마무리한다. 그 음료 캔조차 하나의 상징적인 아이콘처럼 작동한다.</p>
+      <p><em>*핑크색 몬스터는 지뢰계들의 상징이다.</em></p>
+
+      <div class="panel-img">
+        <!-- 이 이미지만 음악 재생/정지 버튼 -->
+        <img src="./monster-play2.png" alt="Monster Play 2" id="toggleBtn" style="cursor:pointer;">
+      </div>
+    </div>
+  </section>
+
+  <!-- 음악 자동재생 -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="./the-weekend-millionaires.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    const scrollArea = document.getElementById('scrollArea');
+    const scrollBlur = document.getElementById('scrollBlur');
+    const bgMusic = document.getElementById('bgMusic');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    // 스크롤 시 블러 표시
+    scrollArea.addEventListener('scroll', () => {
+      if (scrollArea.scrollTop > 0) {
+        scrollBlur.classList.add('active');
+      } else {
+        scrollBlur.classList.remove('active');
+      }
+    });
+
+    // 자동재생 정책 대응: 첫 클릭 시 음소거 해제
+    document.body.addEventListener('click', () => {
+      bgMusic.muted = false;
+    }, { once: true });
+
+    // 몬스터 재생 2 이미지를 클릭하면 음악 토글
+    toggleBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+      } else {
+        bgMusic.pause();
+      }
+    });
+  </script>
+</body>
+</html>
